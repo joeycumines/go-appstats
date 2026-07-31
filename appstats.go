@@ -16,6 +16,12 @@
 */
 
 // Package appstats provides an adaptable wrapper for stats libraries.
+//
+// v1 note: This package is preserved in its entirety for backwards
+// compatibility. New code should use the v2 API at
+// github.com/joeycumines/go-appstats/v2, which provides a modernized,
+// modular, multi-exporter design. A v1 → v2 adapter is available in
+// github.com/joeycumines/go-appstats/v2/bridge/v1compat.
 package appstats
 
 import (
@@ -330,24 +336,19 @@ func TimingToDuration(value interface{}, multi time.Duration) (d time.Duration, 
 		return
 	}
 
-	// attempt to normalise the value via string using math/big
 	var (
 		s = fmt.Sprint(value)
 		r *big.Rat
 	)
 	if r, ok = stringToRat(s); !ok {
-		// fallback to parsing as time.Duration
 		var err error
 		d, err = time.ParseDuration(s)
 		ok = err == nil
 		return
 	}
 
-	// apply the multiplier
 	r.Mul(r, new(big.Rat).SetInt64(int64(multi)))
-	// convert to big.Float then to an int64 (trucs towards zero)
 	i, _ := new(big.Float).SetRat(r).Int64()
-	// and that's our timing
 	d = time.Duration(i)
 	return
 }

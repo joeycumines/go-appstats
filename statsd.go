@@ -36,29 +36,21 @@ type (
 	statsDClientStub struct{}
 )
 
-func (statsDClientStub) Close() {
-}
+func (statsDClientStub) Close() {}
 
-func (statsDClientStub) Count(bucket string, n interface{}) {
-}
+func (statsDClientStub) Count(bucket string, n interface{}) {}
 
-func (statsDClientStub) Flush() {
-}
+func (statsDClientStub) Flush() {}
 
-func (statsDClientStub) Gauge(bucket string, value interface{}) {
-}
+func (statsDClientStub) Gauge(bucket string, value interface{}) {}
 
-func (statsDClientStub) Histogram(bucket string, value interface{}) {
-}
+func (statsDClientStub) Histogram(bucket string, value interface{}) {}
 
-func (statsDClientStub) Increment(bucket string) {
-}
+func (statsDClientStub) Increment(bucket string) {}
 
-func (statsDClientStub) Timing(bucket string, value interface{}) {
-}
+func (statsDClientStub) Timing(bucket string, value interface{}) {}
 
-func (statsDClientStub) Unique(bucket string, value string) {
-}
+func (statsDClientStub) Unique(bucket string, value string) {}
 
 // Close calls statsd.Client.Close.
 func (s statsDService) Close() error {
